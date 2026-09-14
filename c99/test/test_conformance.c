@@ -8,6 +8,21 @@
  *   4. 正向:須通過,且解出明文 == expected_plaintext_hex、內層碼 == expected_totp
  *      負向:須拒絕,且 result.reason 對應 expect_reason 標明的拒絕階段
  *
+ * 這支要一次驗完規格列的五項檢查(G1~G5),各項在做的事:
+ *   G1 比對時間固定:比對 HMAC(h)和內層 TOTP 碼時,不管對方猜對幾個字元,
+ *                    花的時間都一樣長(用 twdiw_verify.c 的 constant_time_streq)。這樣攻擊者
+ *                    就沒辦法靠「回應快一點或慢一點」一個字一個字試出正確答案。它不是某一筆
+ *                    向量,而是每一筆驗證都會用到的比法。
+ *   G2/G3 壞資料要擋得住:10 筆被動過手腳的向量,每一筆都得在「正確的那一關」被擋下——
+ *                    不是隨便擋掉就算,而是要卡在預期的階段(expect_reason 要對上
+ *                    result.reason,涵蓋 packet/decrypt/hmac/totp/qr_json/inner 這幾關)。
+ *                    見 run_qr_verify() 負向分支。
+ *   G4 同一把鑰匙的不同寫法要對得起來:向量檔常把同一個值寫成兩種格式(hex 和 b64),
+ *                    這關先確認它們換算後真的一樣、公鑰確實是那把私鑰算出來的、正向的
+ *                    expected_hmac_b64 也等於 qr_json 裡的 h。純粹是防手工抄錯。見 selfcheck_vector()。
+ *   G5 好資料要解得對:正向向量不只要通過,解出來的明文要等於 expected_plaintext_hex、
+ *                    內層動態密碼要等於 expected_totp,一個位元都不能差。見 run_qr_verify() 正向分支。
+ *
  * 這正是規格要求的「廠商一鍵自我驗證」:核心不接觸金鑰(全走平台指標),
  * 逐筆對答案,全數通過回傳 0。作法與 test_runner.c 一致(扁平物件掃描)。
  *

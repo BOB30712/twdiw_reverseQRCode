@@ -1,11 +1,24 @@
 /*
- * test_runner.c — C99 測試向量執行器（F8）
+ * test_runner.c — 讀測試向量檔，逐筆比對加解密結果
  *
- * 讀取 JSON 向量檔，逐筆對加密服務比對，輸出 PASS/FAIL 統計，
- * 回傳碼反映結果（全數通過回傳 0，否則回傳 1）。廠商移植後即可
- * 以本 runner 一鍵自我驗證。
+ * 作法：讀一個 JSON 向量檔，把裡面每一筆的輸入丟給對應的加解密功能，
+ * 再拿算出來的結果去對「事先寫好的正確答案」，一筆一筆印 [PASS]/[FAIL]，
+ * 最後印出總計。全部通過才回傳 0，只要有一筆錯就回傳 1。
+ * 把這些功能移植到別的平台後，直接跑這支，就能確認搬過去的實作對不對。
  *
- * 向量檔採「扁平物件陣列」JSON（每個物件無巢狀，便於純 C99 解析）：
+ * 每筆比對會在 [PASS]/[FAIL] 同一行後面，以「 → 」接一句「本筆在印證什麼」的說明。
+ *
+ * 這裡的「正確答案」不是這支自己算的，而是由上層 Java 正式驗證模組先產生、
+ * 再匯出成這些 JSON 向量；所以逐筆對得上，等於證明 C99 與 Java 兩邊算出來一模一樣。
+ *
+ * 這些向量分成兩大類，對應兩個開發里程碑：
+ *   M1（HMAC / TOTP）：對稱式——雙方共用同一把密鑰。HMAC 驗「資料有沒有被動過手腳」，
+ *     TOTP 則是「隨時間變動的 6 位數動態密碼」；驗法都是拿同樣的輸入重算一次再比對答案。
+ *   M2（DER / ECC）：非對稱式——公鑰、私鑰成對。DER 是金鑰的標準編碼格式（裸鑰與 DER 互轉），
+ *     ECC 是「用公鑰加密、只有持私鑰的人解得開」。ECC 加密會注入固定的臨時私鑰與 nonce，
+ *     讓每次結果一致才能逐位元對答案；解密則正向要解出正確明文、被竄改的封包要如期失敗。
+ *
+ * 向量檔是一個 JSON 陣列，裡面每個物件都不再往下巢狀——這樣純 C99 才好解析：
  *   HMAC：{ "id","algorithm":"hmac","type":"positive|negative",
  *           "key_b64","data_hex","expected_b64" }
  *   TOTP：{ "id","algorithm":"totp","type":"positive|negative",
@@ -19,7 +32,7 @@
  *   ECC 解密：{ "id","algorithm":"ecc_decrypt","type":"positive|negative",
  *           "priv_hex","packet_b64","expected_hex" }
  *
- * 僅依賴 C 標準庫，無動態記憶體配置（採固定大小靜態緩衝區）。
+ * 只用到 C 標準庫，而且不做動態記憶體配置——緩衝區全都是固定大小的靜態陣列。
  */
 #include <stdio.h>
 #include <string.h>
@@ -191,12 +204,16 @@ static void run_hmac_vector(const char *obj, const char *id, const char *type)
     int rc;                       /* 回傳值 */
     int match;                    /* 是否相符 */
     int expect_match;             /* 依 type 決定應相符或不相符 */
+    /* 本筆在印證什麼（印在 [PASS]/[FAIL] 同一行後面） */
+    const char *desc = (strcmp(type, "negative") == 0)
+        ? "確認被竄改資料算出的 HMAC 與答案不符（該擋的有擋住）"
+        : "確認 C99 算出的 HMAC-SHA256 與 Java 答案逐位元相符";
 
     /* 取出必要欄位 */
     if (json_get_string(obj, "key_b64", key_b64, sizeof(key_b64)) != 0 ||
         json_get_string(obj, "data_hex", data_hex, sizeof(data_hex)) != 0 ||
         json_get_string(obj, "expected_b64", expected, sizeof(expected)) != 0) {
-        printf("  [FAIL] %s (hmac 欄位缺漏)\n", id);
+        printf("  [FAIL] %s (hmac 欄位缺漏) → %s\n", id, desc);
         g_fail++;
         return;
     }
@@ -204,7 +221,7 @@ static void run_hmac_vector(const char *obj, const char *id, const char *type)
     /* 資料以 hex 攜帶，先解碼為位元組 */
     data_len = hex_to_bytes(data_hex, data, sizeof(data));
     if (data_len == (size_t)-1) {
-        printf("  [FAIL] %s (data_hex 格式錯誤)\n", id);
+        printf("  [FAIL] %s (data_hex 格式錯誤) → %s\n", id, desc);
         g_fail++;
         return;
     }
@@ -212,7 +229,7 @@ static void run_hmac_vector(const char *obj, const char *id, const char *type)
     /* 計算 HMAC */
     rc = hmac_service_calculate(data, data_len, key_b64, actual, sizeof(actual));
     if (rc != HMAC_SERVICE_OK) {
-        printf("  [FAIL] %s (hmac 計算錯誤 rc=%d)\n", id, rc);
+        printf("  [FAIL] %s (hmac 計算錯誤 rc=%d) → %s\n", id, rc, desc);
         g_fail++;
         return;
     }
@@ -222,11 +239,11 @@ static void run_hmac_vector(const char *obj, const char *id, const char *type)
     expect_match = (strcmp(type, "negative") == 0) ? 0 : 1;
 
     if (match == expect_match) {
-        printf("  [PASS] %s\n", id);
+        printf("  [PASS] %s → %s\n", id, desc);
         g_pass++;
     } else {
-        printf("  [FAIL] %s\n         actual=%s\n         expect=%s (type=%s)\n",
-               id, actual, expected, type);
+        printf("  [FAIL] %s → %s\n         actual=%s\n         expect=%s (type=%s)\n",
+               id, desc, actual, expected, type);
         g_fail++;
     }
 }
@@ -242,19 +259,23 @@ static void run_totp_vector(const char *obj, const char *id, const char *type)
     int rc;                       /* 回傳值 */
     int match;                    /* 是否相符 */
     int expect_match;             /* 依 type 決定 */
+    /* 本筆在印證什麼（印在 [PASS]/[FAIL] 同一行後面） */
+    const char *desc = (strcmp(type, "negative") == 0)
+        ? "確認錯誤條件下產出的動態密碼與答案不符（該擋的有擋住）"
+        : "確認 C99 在指定時間產出的 TOTP 動態密碼與 Java 答案相符";
 
     if (json_get_string(obj, "key_b64", key_b64, sizeof(key_b64)) != 0 ||
         json_get_string(obj, "expected", expected, sizeof(expected)) != 0 ||
         json_get_long(obj, "epoch_seconds", &epoch) != 0 ||
         json_get_long(obj, "offset", &offset) != 0) {
-        printf("  [FAIL] %s (totp 欄位缺漏)\n", id);
+        printf("  [FAIL] %s (totp 欄位缺漏) → %s\n", id, desc);
         g_fail++;
         return;
     }
 
     rc = totp_generate(key_b64, (uint64_t)epoch, (int)offset, actual);
     if (rc != TOTP_OK) {
-        printf("  [FAIL] %s (totp 產碼錯誤 rc=%d)\n", id, rc);
+        printf("  [FAIL] %s (totp 產碼錯誤 rc=%d) → %s\n", id, rc, desc);
         g_fail++;
         return;
     }
@@ -263,11 +284,11 @@ static void run_totp_vector(const char *obj, const char *id, const char *type)
     expect_match = (strcmp(type, "negative") == 0) ? 0 : 1;
 
     if (match == expect_match) {
-        printf("  [PASS] %s\n", id);
+        printf("  [PASS] %s → %s\n", id, desc);
         g_pass++;
     } else {
-        printf("  [FAIL] %s  actual=%s expect=%s (type=%s)\n",
-               id, actual, expected, type);
+        printf("  [FAIL] %s → %s  actual=%s expect=%s (type=%s)\n",
+               id, desc, actual, expected, type);
         g_fail++;
     }
 }
@@ -280,23 +301,25 @@ static void run_totp_verify_vector(const char *obj, const char *id)
     long long epoch;              /* 注入的 epoch 秒數 */
     int expected_valid;           /* 期望驗證結果 */
     int actual_valid;             /* 實際驗證結果 */
+    /* 本筆在印證什麼（印在 [PASS]/[FAIL] 同一行後面） */
+    const char *desc = "確認 TOTP 碼在指定時間點的驗證結果（有效/無效）符合預期";
 
     if (json_get_string(obj, "key_b64", key_b64, sizeof(key_b64)) != 0 ||
         json_get_string(obj, "code", code, sizeof(code)) != 0 ||
         json_get_long(obj, "epoch_seconds", &epoch) != 0 ||
         json_get_bool(obj, "expected_valid", &expected_valid) != 0) {
-        printf("  [FAIL] %s (totp_verify 欄位缺漏)\n", id);
+        printf("  [FAIL] %s (totp_verify 欄位缺漏) → %s\n", id, desc);
         g_fail++;
         return;
     }
 
     actual_valid = totp_verify(key_b64, (uint64_t)epoch, code);
     if (actual_valid == expected_valid) {
-        printf("  [PASS] %s\n", id);
+        printf("  [PASS] %s → %s\n", id, desc);
         g_pass++;
     } else {
-        printf("  [FAIL] %s  actual_valid=%d expect=%d\n",
-               id, actual_valid, expected_valid);
+        printf("  [FAIL] %s → %s  actual_valid=%d expect=%d\n",
+               id, desc, actual_valid, expected_valid);
         g_fail++;
     }
 }
@@ -319,12 +342,16 @@ static void run_der_vector(const char *obj, const char *id, const char *type)
     int both_ok;                       /* 兩方向皆相符 */
     int expect_match;                  /* 依 type 決定 */
     int rc;                            /* 回傳值 */
+    /* 本筆在印證什麼（印在 [PASS]/[FAIL] 同一行後面） */
+    const char *desc = (strcmp(type, "negative") == 0)
+        ? "確認負向 DER 向量不會被誤判為可還原（該擋的有擋住）"
+        : "確認裸鑰 raw→DER→raw 來回轉換能還原（與 Java 編碼一致）";
 
     /* 取出欄位 */
     if (json_get_string(obj, "key_type", key_type, sizeof(key_type)) != 0 ||
         json_get_string(obj, "raw_hex", raw_hex, sizeof(raw_hex)) != 0 ||
         json_get_string(obj, "der_hex", der_hex, sizeof(der_hex)) != 0) {
-        printf("  [FAIL] %s (der 欄位缺漏)\n", id);
+        printf("  [FAIL] %s (der 欄位缺漏) → %s\n", id, desc);
         g_fail++;
         return;
     }
@@ -335,7 +362,7 @@ static void run_der_vector(const char *obj, const char *id, const char *type)
     raw_len = hex_to_bytes(raw_hex, raw, sizeof(raw));
     der_len = hex_to_bytes(der_hex, der_exp, sizeof(der_exp));
     if (raw_len != DER_X25519_RAW_LEN || der_len == (size_t)-1) {
-        printf("  [FAIL] %s (der hex 格式錯誤)\n", id);
+        printf("  [FAIL] %s (der hex 格式錯誤) → %s\n", id, desc);
         g_fail++;
         return;
     }
@@ -361,11 +388,11 @@ static void run_der_vector(const char *obj, const char *id, const char *type)
     expect_match = (strcmp(type, "negative") == 0) ? 0 : 1;
 
     if (both_ok == expect_match) {
-        printf("  [PASS] %s\n", id);
+        printf("  [PASS] %s → %s\n", id, desc);
         g_pass++;
     } else {
-        printf("  [FAIL] %s (forward=%d backward=%d type=%s)\n",
-               id, forward_ok, backward_ok, type);
+        printf("  [FAIL] %s → %s (forward=%d backward=%d type=%s)\n",
+               id, desc, forward_ok, backward_ok, type);
         g_fail++;
     }
 }
@@ -387,13 +414,17 @@ static void run_ecc_encrypt_vector(const char *obj, const char *id, const char *
     int match;                         /* 是否相符 */
     int expect_match;                  /* 依 type 決定 */
     int rc;                            /* 回傳值 */
+    /* 本筆在印證什麼（印在 [PASS]/[FAIL] 同一行後面） */
+    const char *desc = (strcmp(type, "negative") == 0)
+        ? "確認負向 ECC 加密向量不會與答案相符（該擋的有擋住）"
+        : "確認注入固定臨時私鑰與 nonce 後，加密封包與 Java 答案逐位元相符";
 
     if (json_get_string(obj, "recipient_pub_hex", recipient_hex, sizeof(recipient_hex)) != 0 ||
         json_get_string(obj, "ephemeral_priv_hex", ephemeral_hex, sizeof(ephemeral_hex)) != 0 ||
         json_get_string(obj, "nonce_hex", nonce_hex, sizeof(nonce_hex)) != 0 ||
         json_get_string(obj, "plaintext_hex", plaintext_hex, sizeof(plaintext_hex)) != 0 ||
         json_get_string(obj, "expected_b64", expected, sizeof(expected)) != 0) {
-        printf("  [FAIL] %s (ecc_encrypt 欄位缺漏)\n", id);
+        printf("  [FAIL] %s (ecc_encrypt 欄位缺漏) → %s\n", id, desc);
         g_fail++;
         return;
     }
@@ -405,7 +436,7 @@ static void run_ecc_encrypt_vector(const char *obj, const char *id, const char *
     pt_len = hex_to_bytes(plaintext_hex, plain, sizeof(plain));
     if (rp_len != DER_X25519_RAW_LEN || ep_len != DER_X25519_RAW_LEN ||
         nc_len != CHACHA20_NONCE_LEN || pt_len == (size_t)-1) {
-        printf("  [FAIL] %s (ecc_encrypt hex 格式錯誤)\n", id);
+        printf("  [FAIL] %s (ecc_encrypt hex 格式錯誤) → %s\n", id, desc);
         g_fail++;
         return;
     }
@@ -414,7 +445,7 @@ static void run_ecc_encrypt_vector(const char *obj, const char *id, const char *
     rc = ecc_encrypt(plain, pt_len, recipient_pub, ephemeral_priv, nonce,
                      actual, sizeof(actual));
     if (rc < 0) {
-        printf("  [FAIL] %s (ecc_encrypt 錯誤 rc=%d)\n", id, rc);
+        printf("  [FAIL] %s (ecc_encrypt 錯誤 rc=%d) → %s\n", id, rc, desc);
         g_fail++;
         return;
     }
@@ -423,11 +454,11 @@ static void run_ecc_encrypt_vector(const char *obj, const char *id, const char *
     expect_match = (strcmp(type, "negative") == 0) ? 0 : 1;
 
     if (match == expect_match) {
-        printf("  [PASS] %s\n", id);
+        printf("  [PASS] %s → %s\n", id, desc);
         g_pass++;
     } else {
-        printf("  [FAIL] %s\n         actual=%s\n         expect=%s (type=%s)\n",
-               id, actual, expected, type);
+        printf("  [FAIL] %s → %s\n         actual=%s\n         expect=%s (type=%s)\n",
+               id, desc, actual, expected, type);
         g_fail++;
     }
 }
@@ -444,19 +475,23 @@ static void run_ecc_decrypt_vector(const char *obj, const char *id, const char *
     size_t priv_len, exp_len, plain_len;         /* 各長度 */
     int is_negative;                   /* 是否為負向（應解密失敗） */
     int rc;                            /* 解密回傳值 */
+    /* 本筆在印證什麼（印在 [PASS]/[FAIL] 同一行後面） */
+    const char *desc = (strcmp(type, "negative") == 0)
+        ? "確認被竄改的封包會如期解密失敗（該擋的有擋住）"
+        : "確認用私鑰解出的明文與 Java 答案相符";
 
     is_negative = (strcmp(type, "negative") == 0) ? 1 : 0;
 
     if (json_get_string(obj, "priv_hex", priv_hex, sizeof(priv_hex)) != 0 ||
         json_get_string(obj, "packet_b64", packet_b64, sizeof(packet_b64)) != 0) {
-        printf("  [FAIL] %s (ecc_decrypt 欄位缺漏)\n", id);
+        printf("  [FAIL] %s (ecc_decrypt 欄位缺漏) → %s\n", id, desc);
         g_fail++;
         return;
     }
 
     priv_len = hex_to_bytes(priv_hex, priv, sizeof(priv));
     if (priv_len != DER_X25519_RAW_LEN) {
-        printf("  [FAIL] %s (priv_hex 格式錯誤)\n", id);
+        printf("  [FAIL] %s (priv_hex 格式錯誤) → %s\n", id, desc);
         g_fail++;
         return;
     }
@@ -466,10 +501,10 @@ static void run_ecc_decrypt_vector(const char *obj, const char *id, const char *
     if (is_negative) {
         /* 負向：期望解密失敗（標籤驗證失敗或格式錯誤） */
         if (rc < 0) {
-            printf("  [PASS] %s\n", id);
+            printf("  [PASS] %s → %s\n", id, desc);
             g_pass++;
         } else {
-            printf("  [FAIL] %s (負向向量竟解密成功 rc=%d)\n", id, rc);
+            printf("  [FAIL] %s (負向向量竟解密成功 rc=%d) → %s\n", id, rc, desc);
             g_fail++;
         }
         return;
@@ -477,28 +512,28 @@ static void run_ecc_decrypt_vector(const char *obj, const char *id, const char *
 
     /* 正向：解密須成功且明文與期望相符 */
     if (rc < 0) {
-        printf("  [FAIL] %s (ecc_decrypt 失敗 rc=%d)\n", id, rc);
+        printf("  [FAIL] %s (ecc_decrypt 失敗 rc=%d) → %s\n", id, rc, desc);
         g_fail++;
         return;
     }
     if (json_get_string(obj, "expected_hex", expected_hex, sizeof(expected_hex)) != 0) {
-        printf("  [FAIL] %s (缺 expected_hex)\n", id);
+        printf("  [FAIL] %s (缺 expected_hex) → %s\n", id, desc);
         g_fail++;
         return;
     }
     exp_len = hex_to_bytes(expected_hex, expected, sizeof(expected));
     if (exp_len == (size_t)-1) {
-        printf("  [FAIL] %s (expected_hex 格式錯誤)\n", id);
+        printf("  [FAIL] %s (expected_hex 格式錯誤) → %s\n", id, desc);
         g_fail++;
         return;
     }
 
     if (plain_len == exp_len && memcmp(plain, expected, exp_len) == 0) {
-        printf("  [PASS] %s\n", id);
+        printf("  [PASS] %s → %s\n", id, desc);
         g_pass++;
     } else {
-        printf("  [FAIL] %s (明文不符，got_len=%lu exp_len=%lu)\n",
-               id, (unsigned long)plain_len, (unsigned long)exp_len);
+        printf("  [FAIL] %s (明文不符，got_len=%lu exp_len=%lu) → %s\n",
+               id, (unsigned long)plain_len, (unsigned long)exp_len, desc);
         g_fail++;
     }
 }

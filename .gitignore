@@ -86,3 +86,15 @@ htmlcov/
 .cache/
 .m2/
 .gradle/
+
+# 建置產物 (C99)
+*.exe
+
+graphify-out/
+
+# 現場互通驗證的機密輸入(含私鑰/TOTP/HMAC),只保留 .template 範本
+c99/test/vectors/live.txt
+c99/test/vectors/live.test.txt
+c99/live.test.txt
+c99/priv.txt
+c99/qr.txt

@@ -1,0 +1,24 @@
+# live.txt — demo → C99 現場互通驗證輸入檔
+#
+# 用途:把 demo.wallet.gov.tw/reverseqrcode/ 現場產生的一組資料貼進來,
+#       用 ./verify_live.exe live.txt 讓 C99 驗證,證明跨實作互通。
+#
+# 規則:每行 key=value;'#' 開頭為註解(會被忽略)。qr 需為單行、原文照貼。
+# ---------------------------------------------------------------------------
+
+# [1] demo 管理面板「生成金鑰對」得到的 privateKey(b64(PKCS#8 DER),約 64 字元)
+priv=
+
+# [2] demo「生成 TOTP 金鑰」得到的 totpKey(Base64)
+totp=
+
+# [3] demo「生成 HMAC 金鑰」得到的 hmacKey(Base64)
+hmac=
+
+# [4] (可選)產生掃描資料當下的 Unix 秒。
+#     留白 = 用本機系統時間(建議:產生後 60 秒內立刻跑 verify_live 即可留白)。
+#     若跑得較慢卡在 TOTP,工具會自動掃描 now±120 秒並提示正確時刻。
+now=
+
+# [5] demo「生成掃描資料」得到的 QR 內容,整段 {"t":...,"d":...,"h":...,"k":...} 貼成單行
+qr=

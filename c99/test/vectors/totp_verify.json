@@ -1,0 +1,47 @@
+[
+  {
+    "_desc": "TOTP 驗碼向量:驗證結果須等於 expected_valid。欄位 key_b64=Base64 金鑰、epoch_seconds=注入時間、code=待驗證 6 位數字碼、expected_valid=期望驗證結果(含±1 時窗容錯)",
+    "id": "totpv-1",
+    "algorithm": "totp_verify",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1700000000,
+    "code": "298200",
+    "expected_valid": true
+  },
+  {
+    "_desc": "TOTP 驗碼向量:驗證結果須等於 expected_valid。欄位 key_b64=Base64 金鑰、epoch_seconds=注入時間、code=待驗證 6 位數字碼、expected_valid=期望驗證結果(含±1 時窗容錯)",
+    "id": "totpv-2",
+    "algorithm": "totp_verify",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1700000000,
+    "code": "075706",
+    "expected_valid": true
+  },
+  {
+    "_desc": "TOTP 驗碼向量:驗證結果須等於 expected_valid。欄位 key_b64=Base64 金鑰、epoch_seconds=注入時間、code=待驗證 6 位數字碼、expected_valid=期望驗證結果(含±1 時窗容錯)",
+    "id": "totpv-3",
+    "algorithm": "totp_verify",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1700000000,
+    "code": "371308",
+    "expected_valid": true
+  },
+  {
+    "_desc": "TOTP 驗碼向量:此為無效碼,expected_valid=false 表示驗證應失敗。欄位 code=待驗證 6 位數字碼、epoch_seconds=注入時間",
+    "id": "totpv-4",
+    "algorithm": "totp_verify",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1700000000,
+    "code": "000000",
+    "expected_valid": false
+  },
+  {
+    "_desc": "TOTP 驗碼向量:此為無效碼,expected_valid=false 表示驗證應失敗。欄位 code=待驗證 6 位數字碼、epoch_seconds=注入時間",
+    "id": "totpv-5",
+    "algorithm": "totp_verify",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1700000000,
+    "code": "203475",
+    "expected_valid": false
+  }
+]

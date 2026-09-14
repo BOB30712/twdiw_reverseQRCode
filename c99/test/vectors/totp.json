@@ -1,0 +1,132 @@
+[
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-1",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 0,
+    "offset": -1,
+    "expected": "115307"
+  },
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-2",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 0,
+    "offset": 0,
+    "expected": "464393"
+  },
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-3",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 0,
+    "offset": 1,
+    "expected": "309558"
+  },
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-4",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1700000000,
+    "offset": -1,
+    "expected": "075706"
+  },
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-5",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1700000000,
+    "offset": 0,
+    "expected": "298200"
+  },
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-6",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1700000000,
+    "offset": 1,
+    "expected": "371308"
+  },
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-7",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1234567890,
+    "offset": -1,
+    "expected": "035811"
+  },
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-8",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1234567890,
+    "offset": 0,
+    "expected": "788562"
+  },
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-9",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1234567890,
+    "offset": 1,
+    "expected": "348360"
+  },
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-10",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1600000000,
+    "offset": -1,
+    "expected": "823385"
+  },
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-11",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1600000000,
+    "offset": 0,
+    "expected": "731511"
+  },
+  {
+    "_desc": "TOTP 產碼正向向量:算出的碼須等於 expected。欄位 key_b64=Base64 金鑰、epoch_seconds=注入的當前時間(秒)、offset=時窗偏移(-1/0/+1)、expected=期望 6 位數字碼",
+    "id": "totp-pos-12",
+    "algorithm": "totp",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1600000000,
+    "offset": 1,
+    "expected": "166047"
+  },
+  {
+    "_desc": "TOTP 產碼負向向量:expected 為刻意錯誤碼,產碼結果須「不」相符才算通過",
+    "id": "totp-neg-1",
+    "algorithm": "totp",
+    "type": "negative",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "epoch_seconds": 1700000000,
+    "offset": 0,
+    "expected": "098200"
+  }
+]

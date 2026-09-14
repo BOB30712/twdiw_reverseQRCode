@@ -66,6 +66,21 @@
                 <label for="key-code">金鑰代碼</label>
                 <input type="text" id="key-code" value="default" placeholder="請輸入金鑰代碼">
             </div>
+            <!-- 下載原語參考向量：由後端固定測試輸入產生整份 M1/M2 向量集，供 test_runner 逐位元對答案 -->
+            <div class="form-group">
+                <label>驗證測試資料下載</label>
+                <div class="vector-download-buttons" style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button id="download-m1-vectors-btn" class="btn-calculate" type="button" style="flex:1;">
+                        <span class="btn-icon">⬇️</span>
+                        <span class="btn-text">下載基礎驗證資料（HMAC／TOTP）</span>
+                    </button>
+                    <button id="download-m2-vectors-btn" class="btn-calculate" type="button" style="flex:1;">
+                        <span class="btn-icon">⬇️</span>
+                        <span class="btn-text">下載加密驗證資料（DER／ECC）</span>
+                    </button>
+                </div>
+                <small class="input-hint">系統會產生一組固定的測試資料（同時包含「應通過」與「應被擋下」的案例）。下載後解壓縮，放進 c99/test/vectors 資料夾，再執行測試程式，即可逐項確認運算結果與伺服器完全一致。</small>
+            </div>
         </section>
 
         <!-- QRCode產生區 -->
@@ -131,6 +146,15 @@
                     <label>QR Code：</label>
                     <div id="qrcode" class="qrcode-container"></div>
                 </div>
+                <!-- 下載測試向量：將當下表單資料匯出為 qr_verify 正向向量 JSON（單筆，不覆寫既有向量集） -->
+                <div class="form-group">
+                    <label for="export-vector-btn">符合性測試向量</label>
+                    <button id="export-vector-btn" class="btn-calculate" type="button" disabled>
+                        <span class="btn-icon">⬇️</span>
+                        <span class="btn-text">下載測試向量 (JSON)</span>
+                    </button>
+                    <small class="input-hint">需先產生金鑰（公鑰、私鑰、TOTP、HMAC）並填妥欄位；由正式模組現場產生單筆 positive 向量，不會覆寫既有 qr_verify.json</small>
+                </div>
             </div>
         </section>
 
@@ -176,5 +200,7 @@
     <script src="./js/pickup-person.js?v=1.20250808"></script>
     <script src="./js/backend-result.js?v=1.20250808"></script>
     <script src="./js/verify-qrcode.js?v=1.20250808"></script>
+    <script src="./js/export-vector.js?v=1.20250808"></script>
+    <script src="./js/vector-set.js?v=1.20250808"></script>
 </body>
 </html> 

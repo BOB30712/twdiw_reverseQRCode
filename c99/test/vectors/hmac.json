@@ -1,0 +1,56 @@
+[
+  {
+    "_desc": "HMAC-SHA256 正向向量:算出的 MAC 須等於 expected_b64。欄位 key_b64=Base64 金鑰、data_hex=待簽資料(hex)、expected_b64=期望 Base64 HMAC",
+    "id": "hmac-pos-1",
+    "algorithm": "hmac",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "data_hex": "48656c6c6f2c20576f726c6421",
+    "expected_b64": "F6k0N6nUCzC7HPv7N9Oe7RQWWdQWPi6MoNVHKZcEUQk="
+  },
+  {
+    "_desc": "HMAC-SHA256 正向向量:算出的 MAC 須等於 expected_b64。欄位 key_b64=Base64 金鑰、data_hex=待簽資料(hex)、expected_b64=期望 Base64 HMAC",
+    "id": "hmac-pos-2",
+    "algorithm": "hmac",
+    "type": "positive",
+    "key_b64": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+    "data_hex": "",
+    "expected_b64": "+/kLVuL9raD7NEr3tyFWk7PUDvlHgrJHO84e+oj53zk="
+  },
+  {
+    "_desc": "HMAC-SHA256 正向向量:算出的 MAC 須等於 expected_b64。欄位 key_b64=Base64 金鑰、data_hex=待簽資料(hex)、expected_b64=期望 Base64 HMAC",
+    "id": "hmac-pos-3",
+    "algorithm": "hmac",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "data_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67",
+    "expected_b64": "+HrSVhUfx7TF3/pK2z6+kRqO64qOve48KkqOX17ALDI="
+  },
+  {
+    "_desc": "HMAC-SHA256 正向向量:算出的 MAC 須等於 expected_b64。欄位 key_b64=Base64 金鑰、data_hex=待簽資料(hex)、expected_b64=期望 Base64 HMAC",
+    "id": "hmac-pos-4",
+    "algorithm": "hmac",
+    "type": "positive",
+    "key_b64": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+    "data_hex": "31323334353637383930",
+    "expected_b64": "XHpZKQuDUHpIN0x8NaWlzLbD2lahHhuEyWl6MWc4KSE="
+  },
+  {
+    "_desc": "HMAC-SHA256 正向向量:算出的 MAC 須等於 expected_b64。欄位 key_b64=Base64 金鑰、data_hex=待簽資料(hex)、expected_b64=期望 Base64 HMAC",
+    "id": "hmac-pos-5",
+    "algorithm": "hmac",
+    "type": "positive",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "data_hex": "515220436f646520726576657273652076616c69646174696f6e207061796c6f6164",
+    "expected_b64": "6uvBxAo+nOwLsOoh5TB1/fUlqqzIrjKNJTkb06u3xGs="
+  },
+  {
+    "_desc": "HMAC-SHA256 負向向量:expected_b64 為刻意錯誤值,計算結果須「不」相符才算通過",
+    "id": "hmac-neg-1",
+    "algorithm": "hmac",
+    "type": "negative",
+    "key_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "data_hex": "6e656761746976652073616d706c65",
+    "expected_b64": "AWV29a4ok44kevAkM7jFUE2d2RlK+NLJTupQOkd4mUw="
+  }
+]

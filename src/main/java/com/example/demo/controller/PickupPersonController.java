@@ -59,6 +59,10 @@ public class PickupPersonController {
     @Autowired
     private QRCodeService qrCodeService;
 
+    // 注入向量匯出服務（將當下表單資料組成 qr_verify 正向向量）
+    @Autowired
+    private VectorExportService vectorExportService;
+
     /**
      * 產生取件人資料並進行加密
      * 
@@ -208,4 +212,35 @@ public class PickupPersonController {
             return ResponseEntity.badRequest().body(error);
         }
     }
-} 
+
+    /**
+     * 匯出符合性測試向量
+     *
+     * 以當下表單資料（金鑰、動態欄位、資料類型、金鑰代碼與裝置私鑰）組出一筆
+     * qr_verify 正向向量，供 c99 測試 runner 離線重現驗證。實際組裝邏輯落在
+     * {@link VectorExportService}，本方法僅負責委派與錯誤轉換。
+     *
+     * @param request 前端請求，需含 /generate 全部欄位再加上 rsaPrivateKey
+     * @return 完整的 qr_verify 向量物件；驗證或運算失敗時回傳 400 與精簡訊息
+     */
+    @PostMapping("/export-vector")
+    public ResponseEntity<Map<String, Object>> exportVector(@RequestBody Map<String, Object> request) {
+        try {
+            // 委派服務組出向量並回傳
+            Map<String, Object> vector = vectorExportService.buildVector(request);
+            return ResponseEntity.ok(vector);
+        } catch (IllegalArgumentException e) {
+            // 輸入驗證錯誤：訊息可回傳（非堆疊），僅記 warn
+            logger.warn("匯出向量輸入驗證失敗：{}", e.getMessage());
+            Map<String, Object> error = new HashMap<>();
+            error.put("error", e.getMessage());
+            return ResponseEntity.badRequest().body(error);
+        } catch (Exception e) {
+            // 其他錯誤：記錄完整堆疊，但回應僅給概述（不含 Stack Trace）
+            logger.error("匯出向量失敗", e);
+            Map<String, Object> error = new HashMap<>();
+            error.put("error", "向量匯出失敗");
+            return ResponseEntity.badRequest().body(error);
+        }
+    }
+}

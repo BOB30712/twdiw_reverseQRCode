@@ -1,0 +1,47 @@
+[
+  {
+    "_desc": "ECC 解密正向向量:解密須成功且明文等於 expected_hex。欄位 priv_hex=收件者裸私鑰、packet_b64=Base64 密文封包、expected_hex=期望解出的明文(hex)",
+    "id": "ecc-dec-1",
+    "algorithm": "ecc_decrypt",
+    "type": "positive",
+    "priv_hex": "86aff0e4abaef76881f2cc109e853c319733a461b9f782fc95976d5273031c7e",
+    "packet_b64": "AAAALDAqMAUGAytlbgMhAO28/x+VSHc6O17kjPu1yR0shp6T2sJhVlwRebOkAgJoMDEyMzQ1Njc4OTo7PNM7kD2erAe4UNUoSkFk3YOHJCB5OwmrTA==",
+    "expected_hex": "48656c6c6f20454343"
+  },
+  {
+    "_desc": "ECC 解密正向向量:解密須成功且明文等於 expected_hex。欄位 priv_hex=收件者裸私鑰、packet_b64=Base64 密文封包、expected_hex=期望解出的明文(hex)",
+    "id": "ecc-dec-2",
+    "algorithm": "ecc_decrypt",
+    "type": "positive",
+    "priv_hex": "f51faa8f01c99432a2c104d329e30f8c256739a7857e6d51e593601729b36b0f",
+    "packet_b64": "AAAALDAqMAUGAytlbgMhAE7MQVR+3k+76RJGJeEOG397ocq0Ew+Ryj2UsdnrG+AHPD0+P0BBQkNERUZHk0xvhSoJqgVUNHuhWWTmjQ==",
+    "expected_hex": ""
+  },
+  {
+    "_desc": "ECC 解密正向向量:解密須成功且明文等於 expected_hex。欄位 priv_hex=收件者裸私鑰、packet_b64=Base64 密文封包、expected_hex=期望解出的明文(hex)",
+    "id": "ecc-dec-3",
+    "algorithm": "ecc_decrypt",
+    "type": "positive",
+    "priv_hex": "e8d879424f7440491ba856b390c5ac138f232c28a3ce1f294a53b1a4e7466401",
+    "packet_b64": "AAAALDAqMAUGAytlbgMhAD+BBggRZa9RFIcSvLxA4J8g56wW/IC2/ncgCojzFPFxSElKS0xNTk9QUVJT2e+J13gL+/3JkssDZ3EFgNLaLGf+/fON70Lj2IW06u7eAYoM3qXaWIwWjl3R/mX1",
+    "expected_hex": "515220436f646520e58f8de59091e9a997e8ad89207061796c6f616420313233"
+  },
+  {
+    "_desc": "ECC 解密正向向量:解密須成功且明文等於 expected_hex。欄位 priv_hex=收件者裸私鑰、packet_b64=Base64 密文封包、expected_hex=期望解出的明文(hex)",
+    "id": "ecc-dec-4",
+    "algorithm": "ecc_decrypt",
+    "type": "positive",
+    "priv_hex": "14c4c92f7fdf798ec1605aee0287671056e8a18e494a86491b4bbd517b532f70",
+    "packet_b64": "AAAALDAqMAUGAytlbgMhALJUqCbYTLocrbJAC52j8GRMxGoPZbexp+d8nMGzPjESVFVWV1hZWltcXV5ftr2NRwp30Az+rxjcCpW8HzjUBK8P+TuUMB5ktHZQvDJurBWnHujKqq1XhEjAiDKlZvduHmS+KRLInu0=",
+    "expected_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67"
+  },
+  {
+    "_desc": "ECC 解密負向向量:packet_b64 已遭竄改,解密須失敗(標籤驗證不過)才算通過",
+    "id": "ecc-dec-neg-1",
+    "algorithm": "ecc_decrypt",
+    "type": "negative",
+    "priv_hex": "da9a35c16408a42b30977227202993b60ab4be3ca562862363e85dca8228f811",
+    "packet_b64": "AAAALDAqMAUGAytlbgMhAPO9K5/ERTDq97xIMbUbL2FBArGicbm2JBPFrSJNJnk88PHy8/T19vf4+fr7Qh7OHeMM+lDTwCWhnYHtUwinwOschoRNwmI79ps=",
+    "expected_hex": ""
+  }
+]

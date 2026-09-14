@@ -1,0 +1,29 @@
+[
+  {
+    "_desc": "X25519 DER 轉換正向向量(公鑰):raw↔DER 雙向轉換須一致。欄位 key_type=public、raw_hex=32 位元組裸金鑰、der_hex=X.509 DER 編碼",
+    "id": "der-pub-1",
+    "algorithm": "der",
+    "type": "positive",
+    "key_type": "public",
+    "raw_hex": "da8e73db4d453539e21dbb402bb615a14a84aa9dd075a04b65b67a2151e01e67",
+    "der_hex": "302a300506032b656e032100da8e73db4d453539e21dbb402bb615a14a84aa9dd075a04b65b67a2151e01e67"
+  },
+  {
+    "_desc": "X25519 DER 轉換正向向量(私鑰):raw↔DER 雙向轉換須一致。欄位 key_type=private、raw_hex=32 位元組裸金鑰、der_hex=PKCS#8 DER 編碼",
+    "id": "der-priv-1",
+    "algorithm": "der",
+    "type": "positive",
+    "key_type": "private",
+    "raw_hex": "8b2cf7b86d2a9a444659f0bd8f63c822beaea747d9be63ee48a12c71c60a555d",
+    "der_hex": "302e020100300506032b656e042204208b2cf7b86d2a9a444659f0bd8f63c822beaea747d9be63ee48a12c71c60a555d"
+  },
+  {
+    "_desc": "X25519 DER 轉換負向向量:der_hex 首位元組遭竄改,轉換結果須「不」一致才算通過",
+    "id": "der-neg-1",
+    "algorithm": "der",
+    "type": "negative",
+    "key_type": "public",
+    "raw_hex": "da8e73db4d453539e21dbb402bb615a14a84aa9dd075a04b65b67a2151e01e67",
+    "der_hex": "312a300506032b656e032100da8e73db4d453539e21dbb402bb615a14a84aa9dd075a04b65b67a2151e01e67"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "_desc": "ECC 加密向量:以注入的固定亂數加密,產出封包須逐位元等於 expected_b64。欄位 recipient_pub_hex=收件者公鑰、ephemeral_priv_hex=注入臨時私鑰、nonce_hex=注入 nonce、plaintext_hex=明文、expected_b64=期望 Base64 封包",
+    "id": "ecc-enc-1",
+    "algorithm": "ecc_encrypt",
+    "type": "positive",
+    "recipient_pub_hex": "dea2081b5ee9c68bedb888452d9b841441035f5bfb9e62be4529cc924530323f",
+    "ephemeral_priv_hex": "aa7b4ad93e25eaa584d8c4596c2b62a9c0f716430b7ad09971db0f228f9cfac1",
+    "nonce_hex": "303132333435363738393a3b",
+    "plaintext_hex": "48656c6c6f20454343",
+    "expected_b64": "AAAALDAqMAUGAytlbgMhAO28/x+VSHc6O17kjPu1yR0shp6T2sJhVlwRebOkAgJoMDEyMzQ1Njc4OTo7PNM7kD2erAe4UNUoSkFk3YOHJCB5OwmrTA=="
+  },
+  {
+    "_desc": "ECC 加密向量:以注入的固定亂數加密,產出封包須逐位元等於 expected_b64。欄位 recipient_pub_hex=收件者公鑰、ephemeral_priv_hex=注入臨時私鑰、nonce_hex=注入 nonce、plaintext_hex=明文、expected_b64=期望 Base64 封包",
+    "id": "ecc-enc-2",
+    "algorithm": "ecc_encrypt",
+    "type": "positive",
+    "recipient_pub_hex": "061dd5ae103bbf9c313031b596863b1e5e8d2a03a89c07059b14d6e6e11c0042",
+    "ephemeral_priv_hex": "da250b2757dfc685b5da61b76a8210c8af31a4602585629df8a4d47c7317adc7",
+    "nonce_hex": "3c3d3e3f4041424344454647",
+    "plaintext_hex": "",
+    "expected_b64": "AAAALDAqMAUGAytlbgMhAE7MQVR+3k+76RJGJeEOG397ocq0Ew+Ryj2UsdnrG+AHPD0+P0BBQkNERUZHk0xvhSoJqgVUNHuhWWTmjQ=="
+  },
+  {
+    "_desc": "ECC 加密向量:以注入的固定亂數加密,產出封包須逐位元等於 expected_b64。欄位 recipient_pub_hex=收件者公鑰、ephemeral_priv_hex=注入臨時私鑰、nonce_hex=注入 nonce、plaintext_hex=明文、expected_b64=期望 Base64 封包",
+    "id": "ecc-enc-3",
+    "algorithm": "ecc_encrypt",
+    "type": "positive",
+    "recipient_pub_hex": "60beba16def21b5e8a4486fa3f9e7a0947b2a5ae0414f009df73c41b92920f19",
+    "ephemeral_priv_hex": "8e52e88a4abe585b66b2ff2c19cff88d1a0ebbb18bd7e5094901ecea640e0e92",
+    "nonce_hex": "48494a4b4c4d4e4f50515253",
+    "plaintext_hex": "515220436f646520e58f8de59091e9a997e8ad89207061796c6f616420313233",
+    "expected_b64": "AAAALDAqMAUGAytlbgMhAD+BBggRZa9RFIcSvLxA4J8g56wW/IC2/ncgCojzFPFxSElKS0xNTk9QUVJT2e+J13gL+/3JkssDZ3EFgNLaLGf+/fON70Lj2IW06u7eAYoM3qXaWIwWjl3R/mX1"
+  },
+  {
+    "_desc": "ECC 加密向量:以注入的固定亂數加密,產出封包須逐位元等於 expected_b64。欄位 recipient_pub_hex=收件者公鑰、ephemeral_priv_hex=注入臨時私鑰、nonce_hex=注入 nonce、plaintext_hex=明文、expected_b64=期望 Base64 封包",
+    "id": "ecc-enc-4",
+    "algorithm": "ecc_encrypt",
+    "type": "positive",
+    "recipient_pub_hex": "b52fafa54e7a2f89fc60b04f54d1c67aa50a4aced99117400837a3d82e7d086f",
+    "ephemeral_priv_hex": "15d3acaa25834fd1947fcf69fabc3130cd5a7a46eb438db640452f5d45dcd480",
+    "nonce_hex": "5455565758595a5b5c5d5e5f",
+    "plaintext_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67",
+    "expected_b64": "AAAALDAqMAUGAytlbgMhALJUqCbYTLocrbJAC52j8GRMxGoPZbexp+d8nMGzPjESVFVWV1hZWltcXV5ftr2NRwp30Az+rxjcCpW8HzjUBK8P+TuUMB5ktHZQvDJurBWnHujKqq1XhEjAiDKlZvduHmS+KRLInu0="
+  }
+]
